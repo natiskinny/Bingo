@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { background: #1a1a1a; color: white; text-align: center; font-family: sans-serif; }
+        .card { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; padding: 20px; }
+        .number { background: #333; padding: 10px; border-radius: 5px; border: 1px solid #ecc94b; }
+        button { background: #ecc94b; color: black; padding: 15px; border: none; border-radius: 10px; width: 80%; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>🇪🇹 ETHIO BINGO</h1>
+    <div id="balance">Balance: Loading...</div>
+    <div class="card" id="bingo-card">
+        </div>
+    <button onclick="buyCard()">BUY CARTELA (10 Birr)</button>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand(); // Make the app full screen
+
+        function buyCard() {
+            // This sends a message back to your Python backend
+            tg.sendData("buy_cartela");
+        }
+    </script>
+</body>
+</html>
